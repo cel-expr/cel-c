@@ -600,7 +600,6 @@ absl::btree_map<std::string, std::string> StatusPayloadsToMap(
 
 TEST_F(StatusTest, Payloads) {
   cel_StringView value;
-  std::vector<std::pair<std::string, std::string>> payloads;
 
   EXPECT_TRUE(cel_Status_SetPayload(status(), cel_StringView_From("type_url1"),
                                     cel_StringView_From("value1")));

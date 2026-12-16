@@ -504,7 +504,6 @@ TEST_F(ErrorTest, Payloads) {
   cel_Error* error = ABSL_DIE_IF_NULL(cel_Error_New(arena()));
 
   cel_StringView value;
-  std::vector<std::pair<std::string, std::string>> payloads;
 
   EXPECT_THAT(ErrorPayloadsToMap(error), ElementsAre());
 

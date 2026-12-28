@@ -71,12 +71,15 @@ class cel_StringPool {
   }
 
  private:
-  static size_t Hasher(const cel_StringView* str) {
-    return absl::HashOf(cel_StringView_ToAbsl(*str));
+  static size_t Hasher(const void* cel_nonnull str) {
+    return absl::HashOf(
+        cel_StringView_ToAbsl(*static_cast<const cel_StringView*>(str)));
   }
 
-  static bool Equaler(const cel_StringView* lhs, const cel_StringView* rhs) {
-    return cel_StringView_Equals(*lhs, *rhs);
+  static bool Equaler(const void* cel_nonnull lhs,
+                      const void* cel_nonnull rhs) {
+    return cel_StringView_Equals(*static_cast<const cel_StringView*>(lhs),
+                                 *static_cast<const cel_StringView*>(rhs));
   }
 
   cel_Arena* cel_nonnull const arena_;

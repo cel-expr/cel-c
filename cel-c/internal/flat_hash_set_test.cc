@@ -26,10 +26,12 @@ namespace {
 
 using ::testing::Test;
 
-size_t IntHasher(CEL_NONNULL(const int*) ent) { return absl::HashOf(*ent); }
+size_t IntHasher(CEL_NONNULL(const void*) ent) {
+  return absl::HashOf(*static_cast<const int*>(ent));
+}
 
-bool IntEqualer(CEL_NONNULL(const int*) lhs, CEL_NONNULL(const int*) rhs) {
-  return *lhs == *rhs;
+bool IntEqualer(CEL_NONNULL(const void*) lhs, CEL_NONNULL(const void*) rhs) {
+  return *static_cast<const int*>(lhs) == *static_cast<const int*>(rhs);
 }
 
 class FlatHashSetTest : public Test {

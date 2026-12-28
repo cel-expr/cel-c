@@ -67,10 +67,8 @@ static CEL_INLINE void _cel_FlatHashMap_Construct(
   _cel_GenericFlatHash_Construct(&map->g, hasher, equaler);
 }
 
-#define _cel_FlatHashMap_Construct(map, hasher, equaler)            \
-  _cel_FlatHashMap_Construct(                                       \
-      &(map)->v, (CEL_NONNULL(_cel_GenericFlatHashHasher))(hasher), \
-      (CEL_NONNULL(_cel_GenericFlatHashEqualer))(equaler))
+#define _cel_FlatHashMap_Construct(map, hasher, equaler) \
+  _cel_FlatHashMap_Construct(&(map)->v, (hasher), (equaler))
 
 #ifdef _cel_FlatHashMap_Destruct
 #error _cel_FlatHashMap_Destruct cannot be directly set
